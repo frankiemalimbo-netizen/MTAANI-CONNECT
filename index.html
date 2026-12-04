@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<title>MTAANI CONNECT — Huduma karibu na wewe</title>
+<style>
+:root{--blue:#1769aa;--blue2:#0d4f87;--yellow:#ffc928;--ink:#172536;--muted:#667789;--bg:#f5f8fc;--line:#e4ebf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{background:var(--blue2);color:#fff;text-align:center;padding:8px 16px;font-size:13px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:20px;white-space:nowrap}
+.logo{width:39px;height:39px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:inset -8px -8px 0 #0d4f87}
+.brand em{font-style:normal;color:var(--blue)}
+.navlinks{display:flex;gap:22px;margin-left:auto}.navlinks a{color:#405166;text-decoration:none;font-size:14px;font-weight:650}
+.navright{display:flex;align-items:center;gap:10px}
+select,.lang{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue2)}.btn.yellow{background:var(--yellow);color:#202a36}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--blue)}
+main{max-width:1160px;margin:auto;padding:0 22px}
+.hero{margin:30px 0 24px;background:linear-gradient(115deg,#0d4f87,#1769aa 62%,#2586c6);border-radius:25px;padding:48px;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#ffffff12;right:-70px;top:-130px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#ffe18a;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;max-width:660px;margin:14px 0}
+.hero p{font-size:17px;line-height:1.6;max-width:590px;color:#e4f1ff;margin:0 0 24px}
+.searchbox{position:relative;z-index:1;background:#fff;border-radius:15px;padding:9px;display:flex;gap:8px;max-width:800px;box-shadow:0 12px 35px #082d5133}
+.searchbox input{flex:1;min-width:120px;border:0;outline:0;padding:13px;color:var(--ink)}
+.searchbox select{min-width:155px;border:0;background:#f4f7fa}
+.hero-note{font-size:12px;color:#d8eaff;margin-top:12px}
+.section{margin:34px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+h2{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;transition:.18s;min-height:130px}
+.cat:hover,.cat.active{border-color:var(--blue);box-shadow:0 8px 22px #1769aa12;transform:translateY(-2px)}
+.cat .ico{width:42px;height:42px;border-radius:13px;background:#eaf3fb;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.cat strong{display:block;font-size:15px}.cat small{display:block;color:var(--muted);margin-top:5px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.result{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+.resulttop{display:flex;align-items:center;gap:12px}.avatar{width:44px;height:44px;border-radius:13px;background:#fff2c4;display:grid;place-items:center;font-size:22px}
+.result h3{margin:0;font-size:16px}.result p{margin:5px 0;color:var(--muted);font-size:13px}.tag{display:inline-block;background:#edf6ff;color:#1769aa;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:750;margin-top:8px}
+.empty{grid-column:1/-1;background:#fff;padding:25px;border:1px dashed #bdcbd9;border-radius:15px;text-align:center;color:var(--muted)}
+.cta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{font-size:23px}.cta p{color:var(--muted);margin:6px 0 0;font-size:14px}
+footer{margin-top:45px;background:#102f4c;color:#dce9f5;padding:28px 22px}
+.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#081d32a8;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.dialog{background:#fff;border-radius:20px;padding:25px;width:min(100%,520px);max-height:90vh;overflow:auto}
+.dialoghead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#edf2f7;border-radius:9px;width:35px;height:35px;font-size:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526274}
+.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+.notice{background:#fff8df;border-radius:10px;padding:11px;font-size:12px;color:#6a5512;margin:13px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17344e;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:30;box-shadow:0 8px 30px #0002}
+.toast.show{display:block}
+@media(max-width:800px){.navlinks{display:none}.nav{padding:12px 16px}.hero{padding:34px 24px}.categories{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding:0 14px}.navright select{max-width:100px}.navright .btn{padding:10px;font-size:12px}.brand{font-size:17px}.hero{margin-top:17px;border-radius:18px;padding:29px 19px}.hero p{font-size:15px}.searchbox{flex-direction:column}.searchbox select,.searchbox input{width:100%;padding:12px}.searchbox .btn{width:100%}.sectionhead{align-items:start;flex-direction:column}.results{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="top" data-i18n="top">Tafuta huduma unayohitaji. Pata mtoa huduma karibu nawe.</div>
+<header><nav class="nav">
+<a class="brand" href="#"><span class="logo">M</span><span>MTAANI <em>CONNECT</em></span></a>
+<div class="navlinks"><a href="#categories" data-i18n="navServices">Huduma</a><a href="#how" data-i18n="navHow">Jinsi inavyofanya kazi</a><a href="#provider" data-i18n="navProvider">Kwa watoa huduma</a></div>
+<div class="navright">
+<select id="language" class="lang" aria-label="Language"><option value="sw">Kiswahili</option><option value="en">English</option></select>
+<button class="btn" id="openRegister" data-i18n="join">Jisajili kama mtoa huduma</button>
+</div>
+</nav></header>
+<main>
+<section class="hero">
+<div class="kicker" data-i18n="kicker">HUDUMA ZOTE, KARIBU NA WEWE</div>
+<h1 data-i18n="headline">Unahitaji huduma? Ipo karibu nawe.</h1>
+<p data-i18n="intro">Tafuta mafundi, printing, usafiri na huduma nyingine Dar es Salaam. Wasiliana moja kwa moja na mtoa huduma.</p>
+<div class="searchbox">
+<input id="searchInput" type="search" placeholder="Unatafuta huduma gani? Mfano: fundi umeme" data-placeholder="searchPlaceholder">
+<select id="areaSelect" aria-label="Eneo">
+<option value="all" data-i18n="allAreas">Maeneo yote — Dar es Salaam</option>
+<option>Ilala</option><option>Temeke</option><option>Kinondoni</option><option>Ubungo</option><option>Kigamboni</option><option>Kawe</option><option>Tabata</option><option>Mbagala</option>
+</select>
+<button class="btn yellow" id="searchBtn" data-i18n="search">Tafuta huduma</button>
+</div>
+<div class="hero-note" data-i18n="note">Bure kutafuta · Wasiliana moja kwa moja · Kiswahili na English</div>
+</section>
+
+<section class="section" id="categories">
+<div class="sectionhead"><div><h2 data-i18n="categoriesTitle">Chagua huduma</h2><p class="sub" data-i18n="categoriesSub">Tafuta unachohitaji kwa urahisi.</p></div></div>
+<div class="categories" id="categoryGrid">
+<button class="cat" data-category="Mafundi"><span class="ico">🛠️</span><strong data-i18n="cat1">Mafundi</strong><small data-i18n="cat1s">Umeme, bomba, AC</small></button>
+<button class="cat" data-category="Printing"><span class="ico">👕</span><strong data-i18n="cat2">Printing</strong><small data-i18n="cat2s">T-shirt, vikombe, mabango</small></button>
+<button class="cat" data-category="Usafiri"><span class="ico">🛵</span><strong data-i18n="cat3">Usafiri na delivery</strong><small data-i18n="cat3s">Usafirishaji na usafiri</small></button>
+<button class="cat" data-category="Ushonaji"><span class="ico">🧵</span><strong data-i18n="cat4">Ushonaji</strong><small data-i18n="cat4s">Nguo na marekebisho</small></button>
+<button class="cat" data-category="Picha na video"><span class="ico">📸</span><strong data-i18n="cat5">Picha na video</strong><small data-i18n="cat5s">Picha, video na matukio</small></button>
+<button class="cat" data-category="Chakula"><span class="ico">🍲</span><strong data-i18n="cat6">Chakula na catering</strong><small data-i18n="cat6s">Wapishi na huduma za chakula</small></button>
+<button class="cat" data-category="Usafi"><span class="ico">🧹</span><strong data-i18n="cat7">Usafi</strong><small data-i18n="cat7s">Nyumba na ofisi</small></button>
+<button class="cat" data-category="Huduma za biashara"><span class="ico">💼</span><strong data-i18n="cat8">Huduma za biashara</strong><small data-i18n="cat8s">Usajili, kodi na nyaraka</small></button>
+</div>
+</section>
+
+<section class="section" id="resultsSection">
+<div class="sectionhead"><div><h2 data-i18n="resultsTitle">Huduma za mfano</h2><p class="sub" id="resultCount" data-i18n="resultsSub">Hizi ni data za mfano kuonyesha jinsi utafutaji utakavyofanya kazi.</p></div></div>
+<div class="results" id="results"></div>
+</section>
+
+<section class="section" id="how">
+<div class="cta" id="provider"><div><h2 data-i18n="providerTitle">Unatoa huduma? Pata wateja wapya.</h2><p data-i18n="providerText">Jisajili, tengeneza wasifu wa huduma zako na uwafikie wateja wa karibu nawe.</p></div><button class="btn yellow" id="openRegister2" data-i18n="registerFree">Jisajili sasa</button></div>
+</section>
+</main>
+<footer><div class="foot"><strong>MTAANI CONNECT</strong><span data-i18n="footerTag">Huduma zote, karibu na wewe.</span><span>© <span id="year"></span> MTAANI CONNECT · Dar es Salaam, Tanzania</span></div></footer>
+
+<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="dialog">
+<div class="dialoghead"><h2 id="modalTitle" data-i18n="modalTitle">Jisajili kama mtoa huduma</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+<p class="sub" data-i18n="modalSub">Jaza taarifa za awali. Timu yetu itawasiliana nawe kuthibitisha taarifa.</p>
+<form id="providerForm"><div class="formgrid">
+<div class="field"><label data-i18n="fullName">Jina kamili</label><input required name="name" placeholder="Mfano: Asha Juma"></div>
+<div class="field"><label data-i18n="phone">Namba ya simu</label><input required name="phone" type="tel" pattern="[0-9+ ]{9,16}" placeholder="07XXXXXXXX"></div>
+<div class="field"><label data-i18n="businessName">Jina la biashara (hiari)</label><input name="business" placeholder="Jina la biashara"></div>
+<div class="field"><label data-i18n="serviceType">Aina ya huduma</label><select required name="service"><option value="">Chagua huduma</option><option>Mafundi</option><option>Printing</option><option>Usafiri</option><option>Ushonaji</option><option>Picha na video</option><option>Chakula</option><option>Usafi</option><option>Huduma za biashara</option></select></div>
+<div class="field"><label data-i18n="area">Eneo</label><select required name="area"><option value="">Chagua eneo</option><option>Ilala</option><option>Temeke</option><option>Kinondoni</option><option>Ubungo</option><option>Kigamboni</option><option>Kawe</option><option>Tabata</option><option>Mbagala</option></select></div>
+<div class="field"><label data-i18n="price">Bei ya kuanzia (hiari)</label><input name="price" placeholder="Mfano: TSh 20,000"></div>
+<div class="field full"><label data-i18n="description">Eleza huduma zako</label><input name="description" required placeholder="Unafanya kazi gani?"></div>
+</div><div class="notice" data-i18n="otpNotice">Prototype tu: usajili huu hauutumii OTP halisi wala kuhifadhi taarifa kwenye server. Tutaunganisha uthibitishaji wa simu katika hatua ya backend.</div>
+<button class="btn" style="width:100%" type="submit" data-i18n="submit">Tuma taarifa za usajili</button></form>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const sample=[
+{name:"Fundi Umeme — mfano",category:"Mafundi",area:"Temeke",desc:"Huduma za ufungaji na matengenezo ya umeme.",price:"Bei kwa makubaliano",icon:"⚡"},
+{name:"Infinite Printing — mfano",category:"Printing",area:"Ilala",desc:"T-shirt, vikombe na uchapishaji wa matangazo.",price:"Bei kulingana na oda",icon:"👕"},
+{name:"Delivery Mtaani — mfano",category:"Usafiri",area:"Kinondoni",desc:"Usafirishaji wa vifurushi ndani ya Dar es Salaam.",price:"Kuanzia TSh 5,000",icon:"🛵"},
+{name:"Fundi Bomba — mfano",category:"Mafundi",area:"Ubungo",desc:"Matengenezo ya mabomba na mifumo ya maji.",price:"Bei kwa makubaliano",icon:"🔧"},
+{name:"Asha Ushonaji — mfano",category:"Ushonaji",area:"Ilala",desc:"Kushona na kurekebisha nguo.",price:"Bei kwa makubaliano",icon:"🧵"},
+{name:"Picha Bora — mfano",category:"Picha na video",area:"Kigamboni",desc:"Picha za matukio na video.",price:"Bei kwa makubaliano",icon:"📸"},
+{name:"Mama Lishe — mfano",category:"Chakula",area:"Temeke",desc:"Chakula cha oda na huduma za hafla.",price:"Bei kwa makubaliano",icon:"🍲"},
+{name:"Usafi Pro — mfano",category:"Usafi",area:"Kinondoni",desc:"Usafi wa nyumba na ofisi.",price:"Bei kwa makubaliano",icon:"🧹"}
+];
+let activeCategory="all";
+const translations={
+en:{top:"Find the service you need. Connect with a provider near you.",navServices:"Services",navHow:"How it works",navProvider:"For providers",join:"Register as a provider",kicker:"SERVICES, RIGHT AROUND YOU",headline:"Need a service? Find it nearby.",intro:"Find technicians, printing, transport and more in Dar es Salaam. Contact providers directly.",searchPlaceholder:"What service do you need? e.g. electrician",allAreas:"All areas — Dar es Salaam",search:"Search",note:"Free to search · Contact providers directly · Swahili and English",categoriesTitle:"Browse services",categoriesSub:"Find what you need with ease.",cat1:"Technicians",cat1s:"Electrical, plumbing, AC",cat2:"Printing",cat2s:"T-shirts, mugs, banners",cat3:"Transport & delivery",cat3s:"Transport and delivery",cat4:"Tailoring",cat4s:"Clothing and alterations",cat5:"Photo & video",cat5s:"Photography, video and events",cat6:"Food & catering",cat6s:"Cooks and catering",cat7:"Cleaning",cat7s:"Home and office",cat8:"Business services",cat8s:"Registration, tax and documents",resultsTitle:"Sample listings",resultsSub:"These are demo listings to show how search works.",providerTitle:"Offer a service? Get new customers.",providerText:"Register, create your service profile and reach nearby customers.",registerFree:"Register now",footerTag:"Services, right around you.",modalTitle:"Register as a provider",modalSub:"Share your initial details. Our team will contact you to verify them.",fullName:"Full name",phone:"Phone number",businessName:"Business name (optional)",serviceType:"Service category",area:"Area",price:"Starting price (optional)",description:"Describe your service",otpNotice:"Prototype only: this form does not send a real OTP or save data to a server. Phone verification will be connected in the backend stage.",submit:"Submit registration details",empty:"No demo listings match your search. Try another service or area.",sent:"Demo form submitted. No information was sent or stored.",showing:"demo listing(s) shown."},
+sw:{top:"Tafuta huduma unayohitaji. Pata mtoa huduma karibu nawe.",navServices:"Huduma",navHow:"Jinsi inavyofanya kazi",navProvider:"Kwa watoa huduma",join:"Jisajili kama mtoa huduma",kicker:"HUDUMA ZOTE, KARIBU NA WEWE",headline:"Unahitaji huduma? Ipo karibu nawe.",intro:"Tafuta mafundi, printing, usafiri na huduma nyingine Dar es Salaam. Wasiliana moja kwa moja na mtoa huduma.",searchPlaceholder:"Unatafuta huduma gani? Mfano: fundi umeme",allAreas:"Maeneo yote — Dar es Salaam",search:"Tafuta huduma",note:"Bure kutafuta · Wasiliana moja kwa moja · Kiswahili na English",categoriesTitle:"Chagua huduma",categoriesSub:"Tafuta unachohitaji kwa urahisi.",cat1:"Mafundi",cat1s:"Umeme, bomba, AC",cat2:"Printing",cat2s:"T-shirt, vikombe, mabango",cat3:"Usafiri na delivery",cat3s:"Usafirishaji na usafiri",cat4:"Ushonaji",cat4s:"Nguo na marekebisho",cat5:"Picha na video",cat5s:"Picha, video na matukio",cat6:"Chakula na catering",cat6s:"Wapishi na huduma za chakula",cat7:"Usafi",cat7s:"Nyumba na ofisi",cat8:"Huduma za biashara",cat8s:"Usajili, kodi na nyaraka",resultsTitle:"Huduma za mfano",resultsSub:"Hizi ni data za mfano kuonyesha jinsi utafutaji utakavyofanya kazi.",providerTitle:"Unatoa huduma? Pata wateja wapya.",providerText:"Jisajili, tengeneza wasifu wa huduma zako na uwafikie wateja wa karibu nawe.",registerFree:"Jisajili sasa",footerTag:"Huduma zote, karibu na wewe.",modalTitle:"Jisajili kama mtoa huduma",modalSub:"Jaza taarifa za awali. Timu yetu itawasiliana nawe kuthibitisha taarifa.",fullName:"Jina kamili",phone:"Namba ya simu",businessName:"Jina la biashara (hiari)",serviceType:"Aina ya huduma",area:"Eneo",price:"Bei ya kuanzia (hiari)",description:"Eleza huduma zako",otpNotice:"Prototype tu: usajili huu hauutumii OTP halisi wala kuhifadhi taarifa kwenye server. Tutaunganisha uthibitishaji wa simu katika hatua ya backend.",submit:"Tuma taarifa za usajili",empty:"Hakuna huduma za mfano zinazolingana na utafutaji wako. Jaribu huduma au eneo jingine.",sent:"Fomu ya mfano imetumwa. Hakuna taarifa iliyohifadhiwa au kutumwa.",showing:"huduma za mfano zinaonyeshwa."}
+};
+let lang="sw";
+function t(key){return translations[lang][key]||translations.sw[key]||key}
+function render(){
+ const q=document.getElementById("searchInput").value.toLowerCase().trim();
+ const area=document.getElementById("areaSelect").value;
+ const items=sample.filter(x=>(activeCategory==="all"||x.category===activeCategory)&&(area==="all"||x.area===area)&&(!q||[x.name,x.category,x.area,x.desc].join(" ").toLowerCase().includes(q)));
+ const root=document.getElementById("results");
+ root.innerHTML=items.length?items.map(x=>`<article class="result"><div class="resulttop"><div class="avatar">${x.icon}</div><div><h3>${x.name}</h3><p>📍 ${x.area}, Dar es Salaam</p></div></div><p>${x.desc}</p><span class="tag">${x.category}</span><p><strong>${x.price}</strong></p></article>`).join(""):`<div class="empty">${t("empty")}</div>`;
+ document.getElementById("resultCount").textContent=items.length+" "+t("showing");
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.category===activeCategory));
+}
+function setLanguage(v){
+ lang=v;document.documentElement.lang=v;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[v][k])el.textContent=translations[v][k]});
+ document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
+ render();
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("areaSelect").addEventListener("change",render);
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{activeCategory=activeCategory===b.dataset.category?"all":b.dataset.category;render();document.getElementById("resultsSection").scrollIntoView({behavior:"smooth"})}));
+const modal=document.getElementById("registerModal");
+function openModal(){modal.classList.add("show")}
+function closeModal(){modal.classList.remove("show")}
+document.getElementById("openRegister").onclick=openModal;document.getElementById("openRegister2").onclick=openModal;document.getElementById("closeModal").onclick=closeModal;
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.getElementById("providerForm").addEventListener("submit",e=>{e.preventDefault();closeModal();const toast=document.getElementById("toast");toast.textContent=t("sent");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4000);e.target.reset()});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
