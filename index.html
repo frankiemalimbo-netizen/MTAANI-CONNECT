@@ -208,7 +208,8 @@ document.getElementById("providerForm").addEventListener("submit", async (e) => 
     closeModal();
 
   } catch (error) {
-    console.error(error);
+    console.error("SUPABASE REGISTRATION ERROR:", error);
+alert("KOSA LA USAJILI: " + error.message);
     toast.textContent = "Usajili umeshindikana. Tafadhali jaribu tena.";
     toast.classList.add("show");
   }
