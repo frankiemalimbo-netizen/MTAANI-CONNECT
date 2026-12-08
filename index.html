@@ -125,7 +125,14 @@ footer{margin-top:45px;background:#102f4c;color:#dce9f5;padding:28px 22px}
 <button class="btn" style="width:100%" type="submit" data-i18n="submit">Tuma taarifa za usajili</button></form>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const supabaseClient = window.supabase.createClient(
+  "https://zsozdfxvzrlunjgrepax.supabase.co",
+  "sb_publishable_C5zhScWEMoh8P0x8S3X4jg_D3WlgeO3"
+);
+</script>
+ <script>
 const sample=[
 {name:"Fundi Umeme — mfano",category:"Mafundi",area:"Temeke",desc:"Huduma za ufungaji na matengenezo ya umeme.",price:"Bei kwa makubaliano",icon:"⚡"},
 {name:"Infinite Printing — mfano",category:"Printing",area:"Ilala",desc:"T-shirt, vikombe na uchapishaji wa matangazo.",price:"Bei kulingana na oda",icon:"👕"},
@@ -168,7 +175,47 @@ function openModal(){modal.classList.add("show")}
 function closeModal(){modal.classList.remove("show")}
 document.getElementById("openRegister").onclick=openModal;document.getElementById("openRegister2").onclick=openModal;document.getElementById("closeModal").onclick=closeModal;
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.getElementById("providerForm").addEventListener("submit",e=>{e.preventDefault();closeModal();const toast=document.getElementById("toast");toast.textContent=t("sent");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4000);e.target.reset()});
+
+document.getElementById("providerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+
+  const provider = {
+    full_name: data.get("name"),
+    phone: data.get("phone"),
+    business: data.get("business") || null,
+    service_category: data.get("service"),
+    district: data.get("area"),
+    price: data.get("price") || null,
+    service_description: data.get("description"),
+    status: "pending"
+  };
+
+  const toast = document.getElementById("toast");
+
+  try {
+    const { error } = await supabaseClient
+      .from("providers")
+      .insert([provider]);
+
+    if (error) throw error;
+
+    toast.textContent = "Hongera! Usajili wako umepokelewa.";
+    toast.classList.add("show");
+    form.reset();
+    closeModal();
+
+  } catch (error) {
+    console.error(error);
+    toast.textContent = "Usajili umeshindikana. Tafadhali jaribu tena.";
+    toast.classList.add("show");
+  }
+
+  setTimeout(() => toast.classList.remove("show"), 4000);
+});
+
 document.getElementById("year").textContent=new Date().getFullYear();render();
 </script>
 </body></html>
