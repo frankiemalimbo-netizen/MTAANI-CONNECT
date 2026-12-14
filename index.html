@@ -232,12 +232,14 @@ document.getElementById("providerForm").addEventListener("submit", async (e) => 
   const form = e.target;
   const data = new FormData(form);
 
-  const provider = {
+ const provider = {
     full_name: data.get("name"),
     phone: data.get("phone"),
+    email: data.get("email") || null,
     business: data.get("business") || null,
     service_category: data.get("service"),
-    district: data.get("area"),
+    region: data.get("region"),
+    district: data.get("district"),
     price: data.get("price") || null,
     service_description: data.get("description"),
     status: "pending"
